@@ -1,0 +1,14 @@
+kind: Service
+apiVersion: v1
+metadata:
+  name: svc-websocket-1
+  namespace: public
+spec:
+  type: ClusterIP
+  selector:
+    app: practica-final-socket-pod
+  ports:
+    - protocol: TCP
+      name: main
+      port: 80
+      targetPort: 3001

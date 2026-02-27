@@ -1,0 +1,46 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: http-ingress
+  namespace: public
+  annotations:
+    cert-manager.io/cluster-issuer: letsencrypt-prod
+spec:
+  ingressClassName: nginx
+  rules:
+  - host: keiner.kubelabs.dev
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: svc-webapp-1
+            port:
+              number: 80
+  - host: websocket.keiner.kubelabs.dev
+    http:
+      paths:
+        - path: /graphql
+          pathType: Prefix
+          backend:
+            service:
+              name: svc-websocket-1
+              port:
+                number: 80
+  - host: api.keiner.kubelabs.dev
+    http:
+      paths:
+        - path: /graphql
+          pathType: Prefix
+          backend:
+            service:
+              name: svc-api-1
+              port:
+                number: 80
+  tls:
+  - hosts:
+    - keiner.kubelabs.dev # Dominio para el certificado TLS
+    - websocket.keiner.kubelabs.dev 
+    - api.keiner.kubelabs.dev
+    secretName: keiner-super-secret-tls # Nombre del secret donde se guardará el certificado

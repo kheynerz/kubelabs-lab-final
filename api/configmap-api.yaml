@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: cm-api-config
+  namespace: public
+data:
+  PRIVATE_API: http://svc-private-api-1.private.svc.cluster.local:3002/private

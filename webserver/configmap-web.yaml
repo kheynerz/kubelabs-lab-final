@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: cm-webapp-config
+  namespace: public
+data:
+  CONFIG_JS: |
+    var config = (() => {
+      return {
+        API: "https://api.keiner.kubelabs.dev/graphql",
+        WEBSOCKET: "wss://websocket.keiner.kubelabs.dev/graphql",
+      };
+    })();

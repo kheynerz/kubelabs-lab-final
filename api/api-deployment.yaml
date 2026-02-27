@@ -1,0 +1,44 @@
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: practica-final-api-deploy
+  namespace: public
+spec:
+  replicas: 2
+
+  template:
+    metadata:
+      name: practica-final-api-pod
+      labels:
+        app: practica-final-api-pod
+        type: backend
+
+    spec:
+      containers:
+        - name: kubelabs-api
+          image: cachac/kubelabs_public_api:1.0.0
+          ports: 
+            - containerPort: 3000
+          resources:
+            limits:
+              cpu: 200m
+              memory: 200Mi
+            requests:
+              cpu: 100m
+              memory: 100Mi
+          envFrom:
+            - configMapRef:
+                name: cm-api-config
+          livenessProbe:
+            httpGet:
+              path: /healthcheck
+              port: 3080
+            initialDelaySeconds: 10
+            periodSeconds: 30
+            timeoutSeconds: 5
+            
+  selector:
+    matchLabels:
+      app: practica-final-api-pod
+      type: backend

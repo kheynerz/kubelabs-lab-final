@@ -1,0 +1,52 @@
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: practica-final-deploy
+  namespace: public
+spec:
+  replicas: 2
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 50%
+      maxUnavailable: 0
+
+  template:
+    metadata:
+      name: practica-final-pod
+      labels:
+        app: practica-final-pod
+        type: frontend
+
+    spec:
+      containers:
+        - name: kubelabs-web-app
+          image: cachac/kubelabs_webapp:1.1.7
+          ports: 
+            - containerPort: 8080
+          resources:
+            limits:
+              cpu: 100m
+              memory: 100Mi
+            requests:
+              cpu: 10m
+              memory: 100Mi
+          
+          volumeMounts:
+            - name: webapp-config-vol
+              mountPath: /usr/share/nginx/html/config.js
+              subPath: config.js
+              readOnly: true
+      volumes:
+        - name: webapp-config-vol
+          configMap:
+            name: cm-webapp-config
+            items:
+              - key: CONFIG_JS
+                path: config.js
+            
+  selector:
+    matchLabels:
+      app: practica-final-pod
+      type: frontend

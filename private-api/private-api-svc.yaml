@@ -1,0 +1,14 @@
+kind: Service
+apiVersion: v1
+metadata:
+  name: svc-private-api-1
+  namespace: private
+spec:
+  type: ClusterIP
+  selector:
+    app: practica-final-private-api-pod
+  ports:
+    - protocol: TCP
+      name: main
+      port: 3002
+      targetPort: 3002

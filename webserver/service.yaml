@@ -1,0 +1,14 @@
+kind: Service
+apiVersion: v1
+metadata:
+  name: svc-webapp-1
+  namespace: public
+spec:
+  type: ClusterIP
+  selector:
+    app: practica-final-pod
+  ports:
+    - protocol: TCP
+      name: main
+      port: 80
+      targetPort: 8080
